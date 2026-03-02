@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vault — Tool Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <h1 class="logo">
+          <i data-lucide="shield-check" class="logo-icon" aria-hidden="true"></i>
+          Vault
+        </h1>
+        <nav class="navbar navbar-scroll" aria-label="Ana menü">
+          <a href="#" class="nav-link active" data-section="vault" id="navVault"><i data-lucide="key" class="nav-link-icon"></i><span>Şifreler</span></a>
+          <span class="nav-item-with-fav"><a href="#" class="nav-link" data-section="compressor" id="navCompressor"><i data-lucide="image" class="nav-link-icon"></i><span>Fotoğraf</span></a><button type="button" class="nav-fav-btn hidden" data-tool="compressor" title="Favorilere ekle" aria-label="Favorilere ekle"><i data-lucide="star" class="nav-fav-icon"></i></button></span>
+          <span class="nav-item-with-fav"><a href="#" class="nav-link" data-section="minitools" id="navMinitools"><i data-lucide="wrench" class="nav-link-icon"></i><span>Mini Araçlar</span></a><button type="button" class="nav-fav-btn hidden" data-tool="minitools" title="Favorilere ekle" aria-label="Favorilere ekle"><i data-lucide="star" class="nav-fav-icon"></i></button></span>
+          <span class="nav-item-with-fav"><a href="#" class="nav-link" data-section="converter" id="navConverter"><i data-lucide="file-output" class="nav-link-icon"></i><span>Dönüştürücü</span></a><button type="button" class="nav-fav-btn hidden" data-tool="converter" title="Favorilere ekle" aria-label="Favorilere ekle"><i data-lucide="star" class="nav-fav-icon"></i></button></span>
+          <span class="nav-item-with-fav"><a href="#" class="nav-link" data-section="filesim" id="navFilesim"><i data-lucide="folder" class="nav-link-icon"></i><span>Dosya Sim</span></a><button type="button" class="nav-fav-btn hidden" data-tool="filesim" title="Favorilere ekle" aria-label="Favorilere ekle"><i data-lucide="star" class="nav-fav-icon"></i></button></span>
+          <span class="nav-item-with-fav"><a href="#" class="nav-link" data-section="calculator" id="navCalculator"><i data-lucide="calculator" class="nav-link-icon"></i><span>Hesap</span></a><button type="button" class="nav-fav-btn hidden" data-tool="calculator" title="Favorilere ekle" aria-label="Favorilere ekle"><i data-lucide="star" class="nav-fav-icon"></i></button></span>
+          <span class="nav-item-with-fav"><a href="#" class="nav-link" data-section="tempmail" id="navTempmail"><i data-lucide="mail" class="nav-link-icon"></i><span>Geçici Mail</span></a><button type="button" class="nav-fav-btn hidden" data-tool="tempmail" title="Favorilere ekle" aria-label="Favorilere ekle"><i data-lucide="star" class="nav-fav-icon"></i></button></span>
+          <span class="nav-item-with-fav"><a href="#" class="nav-link" data-section="fakedata" id="navFakedata"><i data-lucide="user-plus" class="nav-link-icon"></i><span>Fake Data</span></a><button type="button" class="nav-fav-btn hidden" data-tool="fakedata" title="Favorilere ekle" aria-label="Favorilere ekle"><i data-lucide="star" class="nav-fav-icon"></i></button></span>
+          <span class="nav-item-with-fav"><a href="#" class="nav-link" data-section="linkshortener" id="navLinkshortener"><i data-lucide="link" class="nav-link-icon"></i><span>Link Kısalt</span></a><button type="button" class="nav-fav-btn hidden" data-tool="linkshortener" title="Favorilere ekle" aria-label="Favorilere ekle"><i data-lucide="star" class="nav-fav-icon"></i></button></span>
+          <span class="nav-item-with-fav"><a href="#" class="nav-link" data-section="systeminfo" id="navSysteminfo"><i data-lucide="monitor" class="nav-link-icon"></i><span>System Info</span></a><button type="button" class="nav-fav-btn hidden" data-tool="systeminfo" title="Favorilere ekle" aria-label="Favorilere ekle"><i data-lucide="star" class="nav-fav-icon"></i></button></span>
+          <span class="nav-item-with-fav"><a href="#" class="nav-link" data-section="qr" id="navQr"><i data-lucide="qr-code" class="nav-link-icon"></i><span>QR Kod</span></a><button type="button" class="nav-fav-btn hidden" data-tool="qr" title="Favorilere ekle" aria-label="Favorilere ekle"><i data-lucide="star" class="nav-fav-icon"></i></button></span>
+          <a href="#" class="nav-link nav-link-profile hidden" data-section="profile" id="navProfile"><i data-lucide="user" class="nav-link-icon"></i><span>Profil</span></a>
+        </nav>
+        <div class="header-actions" id="headerActions">
+          <a href="#" class="header-avatar-wrap hidden" id="headerAvatarWrap" title="Profil">
+            <img id="headerAvatarImg" class="header-avatar-img" alt="" src="">
+            <i data-lucide="user" class="header-avatar-fallback" id="headerAvatarFallback"></i>
+          </a>
+          <button type="button" class="btn btn-ghost btn-icon-text" id="btnExport" title="Dışa aktar">
+            <i data-lucide="download" class="btn-icon-svg"></i>
+            <span>Dışa Aktar</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-icon-text" id="btnTheme" title="Tema değiştir">
+            <i data-lucide="moon" class="btn-icon-svg" id="themeIcon"></i>
+            <span>Tema</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Bölüm: Şifre yöneticisi -->
+      <div class="app-section" id="sectionVault">
+      <section class="screen" id="screenWelcome">
+        <div class="welcome-card">
+          <div class="welcome-icon-wrap">
+            <i data-lucide="lock" class="welcome-icon" aria-hidden="true"></i>
+          </div>
+          <h2>Şifre Yöneticisi</h2>
+          <p>Hesabınızla giriş yapın veya yeni hesap oluşturun. Verileriniz MongoDB'de güvenle saklanır.</p>
+          <button type="button" class="btn btn-primary btn-lg btn-icon-text" id="btnGoToAuth">
+            <i data-lucide="log-in" class="btn-icon-svg"></i>
+            <span>Giriş / Kayıt</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Giriş / Kayıt ekranı -->
+      <section class="screen hidden" id="screenAuth">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" data-tab="login">Giriş</button>
+            <button type="button" class="auth-tab" data-tab="register">Kayıt</button>
+          </div>
+
+          <form id="formLogin" class="auth-form">
+            <label for="loginUsername">Kullanıcı adı</label>
+            <input type="text" id="loginUsername" required autocomplete="username">
+            <label for="loginPassword">Şifre</label>
+            <input type="password" id="loginPassword" required autocomplete="current-password">
+            <button type="submit" class="btn btn-primary btn-block btn-icon-text">
+              <i data-lucide="log-in" class="btn-icon-svg"></i>
+              <span>Giriş Yap</span>
+            </button>
+          </form>
+
+          <form id="formRegister" class="auth-form hidden">
+            <label for="regUsername">Kullanıcı adı</label>
+            <input type="text" id="regUsername" required autocomplete="username">
+            <label for="regEmail">E-posta</label>
+            <input type="email" id="regEmail" autocomplete="email" placeholder="opsiyonel">
+            <label for="regPassword">Şifre</label>
+            <input type="password" id="regPassword" required autocomplete="new-password">
+            <label for="regPasswordConfirm">Şifre tekrar</label>
+            <input type="password" id="regPasswordConfirm" required autocomplete="new-password">
+            <button type="submit" class="btn btn-primary btn-block btn-icon-text">
+              <i data-lucide="user-plus" class="btn-icon-svg"></i>
+              <span>Kayıt Ol</span>
+            </button>
+          </form>
+
+          <p class="auth-hint" id="authHint"></p>
+        </div>
+      </section>
+
+      <!-- Ana panel: şifre listesi ve işlemler -->
+      <section class="screen hidden" id="screenDashboard">
+        <div class="dashboard-favorites hidden" id="dashboardFavorites">
+          <h3 class="dashboard-favorites-title"><i data-lucide="star" class="panel-title-icon"></i> Favori Araçlar</h3>
+          <div class="dashboard-favorites-list" id="dashboardFavoritesList"></div>
+        </div>
+        <div class="dashboard-toolbar">
+          <div class="search-wrap">
+            <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
+            <input type="search" id="searchPasswords" class="search-input" placeholder="Site veya kullanıcı ara...">
+          </div>
+          <div class="toolbar-buttons">
+            <button type="button" class="btn btn-primary btn-icon-text" id="btnAddPassword">
+              <i data-lucide="plus" class="btn-icon-svg"></i>
+              <span>Yeni Şifre</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-icon-text" id="btnLogout">
+              <i data-lucide="log-out" class="btn-icon-svg"></i>
+              <span>Çıkış</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Yeni / Düzenle şifre formu (modal benzeri) -->
+        <div class="panel form-panel hidden" id="passwordFormPanel">
+          <h3 id="formPanelTitle">Yeni Şifre</h3>
+          <form id="formPassword">
+            <input type="hidden" id="passwordId">
+            <label for="inputWebsite">Site / Uygulama</label>
+            <input type="text" id="inputWebsite" placeholder="örn. github.com" required>
+            <label for="inputUsername">Kullanıcı adı / E-posta</label>
+            <input type="text" id="inputUsername" placeholder="kullanici@email.com" required>
+            <label for="inputPassword">Şifre</label>
+            <div class="password-input-wrap">
+              <input type="password" id="inputPassword" placeholder="••••••••" required>
+              <button type="button" class="btn btn-ghost btn-icon" id="btnTogglePassword" title="Göster/Gizle">
+                <i data-lucide="eye" class="btn-icon-svg" id="iconTogglePassword" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="btn btn-ghost btn-icon" id="btnGeneratePassword" title="Güçlü şifre üret">
+                <i data-lucide="shuffle" class="btn-icon-svg" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="strength-bar" id="strengthBar">
+              <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <span class="strength-label" id="strengthLabel">Şifre gücü</span>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost btn-icon-text" id="btnCancelPassword">
+                <i data-lucide="x" class="btn-icon-svg"></i>
+                <span>İptal</span>
+              </button>
+              <button type="submit" class="btn btn-primary btn-icon-text">
+                <i data-lucide="save" class="btn-icon-svg"></i>
+                <span>Kaydet</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel list-panel">
+          <h3>
+            <i data-lucide="key" class="panel-title-icon"></i>
+            Kayıtlı Şifreler
+          </h3>
+          <div class="password-list" id="passwordList"></div>
+          <div class="empty-state hidden" id="emptyState">
+            <i data-lucide="inbox" class="empty-state-icon" aria-hidden="true"></i>
+            <p>Henüz şifre eklenmedi. <strong>Yeni Şifre</strong> ile ekleyebilirsiniz.</p>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <!-- Bölüm: Fotoğraf boyut düşürücü -->
+      <div class="app-section hidden" id="sectionCompressor">
+        <div class="panel compressor-panel">
+          <h2 class="compressor-title">
+            <i data-lucide="image-minus" class="panel-title-icon"></i>
+            Fotoğraf Boyut Düşürücü
+          </h2>
+          <p class="compressor-desc">Fotoğraf yükleyin, boyut ve kaliteyi ayarlayıp küçültülmüş dosyayı indirin. İşlem tamamen tarayıcıda yapılır, sunucuya gönderilmez.</p>
+
+          <div class="compressor-upload" id="compressorDropZone">
+            <input type="file" id="compressorInput" accept="image/*" class="compressor-input-hidden">
+            <i data-lucide="upload" class="compressor-upload-icon"></i>
+            <p class="compressor-upload-text">Dosya seçin veya buraya sürükleyin</p>
+            <p class="compressor-upload-hint">PNG, JPEG, WebP (max 20 MB)</p>
+          </div>
+
+          <div class="compressor-options hidden" id="compressorOptions">
+            <h3>Ayarlar</h3>
+            <div class="compressor-option-row">
+              <label for="compressorMaxWidth">Maks. genişlik (px)</label>
+              <input type="number" id="compressorMaxWidth" min="1" max="8000" placeholder="Orijinal">
+            </div>
+            <div class="compressor-option-row">
+              <label for="compressorMaxHeight">Maks. yükseklik (px)</label>
+              <input type="number" id="compressorMaxHeight" min="1" max="8000" placeholder="Orijinal">
+            </div>
+            <div class="compressor-option-row">
+              <label for="compressorQuality">Kalite (JPEG/WebP) <span id="compressorQualityValue">0.85</span></label>
+              <input type="range" id="compressorQuality" min="0.1" max="1" step="0.05" value="0.85">
+            </div>
+            <div class="compressor-option-row">
+              <label for="compressorFormat">Format</label>
+              <select id="compressorFormat">
+                <option value="image/jpeg">JPEG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/webp">WebP</option>
+              </select>
+            </div>
+            <div class="compressor-preview-wrap" id="compressorPreviewWrap">
+              <div class="compressor-preview-box">
+                <img id="compressorPreview" alt="Önizleme" class="compressor-preview-img">
+              </div>
+              <div class="compressor-stats" id="compressorStats"></div>
+              <button type="button" class="btn btn-primary btn-icon-text" id="btnCompressorDownload">
+                <i data-lucide="download" class="btn-icon-svg"></i>
+                <span>Küçültülmüş fotoğrafı indir</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Araçlar -->
+      <div class="app-section hidden" id="sectionMinitools">
+        <div class="panel tool-panel">
+          <h2 class="section-title"><i data-lucide="wrench" class="panel-title-icon"></i> Mini Araç Seti</h2>
+          <div class="minitools-tabs">
+            <button type="button" class="minitool-tab active" data-tool="case">Büyük/Küçük Harf</button>
+            <button type="button" class="minitool-tab" data-tool="emoji">Emoji Üretici</button>
+            <button type="button" class="minitool-tab" data-tool="json">JSON Formatlayıcı</button>
+            <button type="button" class="minitool-tab" data-tool="uuid">UUID Üretici</button>
+            <button type="button" class="minitool-tab" data-tool="base64">Base64 Encode/Decode</button>
+          </div>
+          <div class="minitool-pane active" id="paneCase">
+            <label>Metin</label>
+            <textarea id="toolCaseInput" rows="4" placeholder="Metni buraya yapıştırın"></textarea>
+            <div class="minitool-actions">
+              <button type="button" class="btn btn-primary btn-ghost" id="toolCaseUpper">BÜYÜK HARF</button>
+              <button type="button" class="btn btn-ghost" id="toolCaseLower">küçük harf</button>
+              <button type="button" class="btn btn-ghost" id="toolCaseTitle">Başlık Harfi</button>
+              <button type="button" class="btn btn-ghost" id="toolCaseCopy">Kopyala</button>
+            </div>
+          </div>
+          <div class="minitool-pane hidden" id="paneEmoji">
+            <p class="tool-desc">Rastgele emoji üret veya listeden seç</p>
+            <button type="button" class="btn btn-primary" id="toolEmojiRandom">Rastgele Emoji</button>
+            <div class="emoji-result" id="toolEmojiResult"></div>
+            <div class="emoji-grid" id="toolEmojiGrid"></div>
+          </div>
+          <div class="minitool-pane hidden" id="paneJson">
+            <label>JSON girin</label>
+            <textarea id="toolJsonInput" rows="6" placeholder='{"key": "value"}'></textarea>
+            <div class="minitool-actions">
+              <button type="button" class="btn btn-primary" id="toolJsonFormat">Formatla</button>
+              <button type="button" class="btn btn-ghost" id="toolJsonMinify">Minify</button>
+              <button type="button" class="btn btn-ghost" id="toolJsonCopy">Kopyala</button>
+            </div>
+            <pre class="tool-output" id="toolJsonOutput"></pre>
+          </div>
+          <div class="minitool-pane hidden" id="paneUuid">
+            <button type="button" class="btn btn-primary" id="toolUuidGenerate">UUID Üret</button>
+            <div class="uuid-list" id="toolUuidList"></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="toolUuidCopyAll">Tümünü kopyala</button>
+          </div>
+          <div class="minitool-pane hidden" id="paneBase64">
+            <div class="base64-tabs">
+              <button type="button" class="base64-tab active" data-mode="encode">Encode</button>
+              <button type="button" class="base64-tab" data-mode="decode">Decode</button>
+            </div>
+            <label>Girdi</label>
+            <textarea id="toolBase64Input" rows="4" placeholder="Metin veya Base64"></textarea>
+            <button type="button" class="btn btn-primary" id="toolBase64Run">Çalıştır</button>
+            <pre class="tool-output" id="toolBase64Output"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dosya Dönüştürücü -->
+      <div class="app-section hidden" id="sectionConverter">
+        <div class="panel tool-panel">
+          <h2 class="section-title"><i data-lucide="file-output" class="panel-title-icon"></i> Dosya Dönüştürücü</h2>
+          <div class="converter-grid">
+            <div class="converter-card">
+              <h3>PNG → JPG</h3>
+              <input type="file" id="convPngJpg" accept="image/png" class="converter-file">
+              <button type="button" class="btn btn-primary btn-sm conv-btn hidden" id="btnConvPngJpg">Dönüştür & İndir</button>
+            </div>
+            <div class="converter-card">
+              <h3>JPG → WebP</h3>
+              <input type="file" id="convJpgWebp" accept="image/jpeg,image/jpg" class="converter-file">
+              <button type="button" class="btn btn-primary btn-sm conv-btn hidden" id="btnConvJpgWebp">Dönüştür & İndir</button>
+            </div>
+            <div class="converter-card">
+              <h3>PDF → JPG</h3>
+              <input type="file" id="convPdfJpg" accept="application/pdf" class="converter-file">
+              <button type="button" class="btn btn-primary btn-sm conv-btn hidden" id="btnConvPdfJpg">Dönüştür & İndir</button>
+            </div>
+            <div class="converter-card">
+              <h3>PDF → TXT</h3>
+              <input type="file" id="convPdfTxt" accept="application/pdf" class="converter-file">
+              <button type="button" class="btn btn-primary btn-sm conv-btn hidden" id="btnConvPdfTxt">Metni Çıkar & İndir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dosya Yönetim Simülasyonu -->
+      <div class="app-section hidden" id="sectionFilesim">
+        <div class="panel tool-panel">
+          <h2 class="section-title"><i data-lucide="folder" class="panel-title-icon"></i> Dosya Yönetim Simülasyonu</h2>
+          <p class="tool-desc">Gerçek yükleme yok. Klasör ve dosya listesi oluşturup yönetin.</p>
+          <div class="filesim-toolbar">
+            <input type="text" id="filesimNewName" placeholder="Dosya veya klasör adı">
+            <select id="filesimType">
+              <option value="file">Dosya</option>
+              <option value="folder">Klasör</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="filesimAdd">Ekle</button>
+            <select id="filesimFolder">
+              <option value="">Kök</option>
+            </select>
+          </div>
+          <div class="filesim-tree" id="filesimTree"></div>
+        </div>
+      </div>
+
+      <!-- Hesap Makinesi Pro -->
+      <div class="app-section hidden" id="sectionCalculator">
+        <div class="panel calculator-panel">
+          <h2 class="section-title"><i data-lucide="calculator" class="panel-title-icon"></i> Hesap Makinesi Pro</h2>
+          <div class="calc-display" id="calcDisplay">0</div>
+          <div class="calc-buttons">
+            <button type="button" class="calc-btn calc-op" data-op="C">C</button>
+            <button type="button" class="calc-btn calc-op" data-op="±">±</button>
+            <button type="button" class="calc-btn calc-op" data-op="%">%</button>
+            <button type="button" class="calc-btn calc-op" data-op="/">/</button>
+            <button type="button" class="calc-btn" data-num="7">7</button>
+            <button type="button" class="calc-btn" data-num="8">8</button>
+            <button type="button" class="calc-btn" data-num="9">9</button>
+            <button type="button" class="calc-btn calc-op" data-op="*">*</button>
+            <button type="button" class="calc-btn" data-num="4">4</button>
+            <button type="button" class="calc-btn" data-num="5">5</button>
+            <button type="button" class="calc-btn" data-num="6">6</button>
+            <button type="button" class="calc-btn calc-op" data-op="-">−</button>
+            <button type="button" class="calc-btn" data-num="1">1</button>
+            <button type="button" class="calc-btn" data-num="2">2</button>
+            <button type="button" class="calc-btn" data-num="3">3</button>
+            <button type="button" class="calc-btn calc-op" data-op="+">+</button>
+            <button type="button" class="calc-btn calc-wide" data-num="0">0</button>
+            <button type="button" class="calc-btn" data-num=".">.</button>
+            <button type="button" class="calc-btn calc-equal" data-op="=">=</button>
+          </div>
+          <div class="calc-history">
+            <div class="calc-history-header">
+              <span>Geçmiş</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="calcClearHistory">Temizle</button>
+            </div>
+            <ul class="calc-history-list" id="calcHistoryList"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Geçici Mail (1secmail) -->
+      <div class="app-section hidden" id="sectionTempmail">
+        <div class="panel tool-panel tempmail-panel">
+          <h2 class="section-title"><i data-lucide="mail" class="panel-title-icon"></i> Geçici E-posta</h2>
+          <p class="tool-desc">1secmail API — Rastgele adres oluştur, gelen mailleri 5 sn’de bir otomatik kontrol et. Adres ~15–20 dk geçerlidir.</p>
+          <div class="tempmail-address-wrap">
+            <code class="tempmail-address" id="tempmailAddress">—</code>
+            <button type="button" class="btn btn-ghost btn-icon" id="tempmailCopy" title="Adresi kopyala"><i data-lucide="copy"></i></button>
+            <button type="button" class="btn btn-primary" id="tempmailNew"><i data-lucide="plus" class="btn-icon-svg"></i> Rastgele adres üret</button>
+          </div>
+          <div class="tempmail-toolbar">
+            <button type="button" class="btn btn-ghost" id="tempmailRefresh"><i data-lucide="refresh-cw" class="btn-icon-svg"></i> Yenile</button>
+            <label class="tempmail-auto-wrap">
+              <input type="checkbox" id="tempmailAutoRefresh" checked>
+              <span>Otomatik yenile (5 sn)</span>
+            </label>
+          </div>
+          <div class="tempmail-inbox" id="tempmailInbox">
+            <div class="tempmail-inbox-placeholder" id="tempmailPlaceholder">Adres oluşturup gelen kutunuzu burada görün.</div>
+            <div class="tempmail-list hidden" id="tempmailList"></div>
+          </div>
+          <div class="tempmail-detail hidden" id="tempmailDetail">
+            <div class="tempmail-detail-header">
+              <h4 id="tempmailDetailSubject"></h4>
+              <button type="button" class="btn btn-ghost btn-icon tempmail-detail-close" id="tempmailDetailClose" aria-label="Kapat"><i data-lucide="x"></i></button>
+            </div>
+            <div class="tempmail-detail-meta" id="tempmailDetailMeta"></div>
+            <div class="tempmail-detail-body" id="tempmailDetailBody"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fake Data Generator -->
+      <div class="app-section hidden" id="sectionFakedata">
+        <div class="panel tool-panel">
+          <h2 class="section-title"><i data-lucide="user-plus" class="panel-title-icon"></i> Random Fake Data Generator</h2>
+          <p class="tool-desc">Test ve geliştirme için sahte isim, adres, e-posta, kullanıcı üretin.</p>
+          <div class="fakedata-buttons">
+            <button type="button" class="btn btn-primary" id="fakeName"><i data-lucide="user" class="btn-icon-svg"></i> İsim</button>
+            <button type="button" class="btn btn-primary" id="fakeAddress"><i data-lucide="map-pin" class="btn-icon-svg"></i> Adres</button>
+            <button type="button" class="btn btn-primary" id="fakeEmail"><i data-lucide="mail" class="btn-icon-svg"></i> E-posta</button>
+            <button type="button" class="btn btn-primary" id="fakeUser"><i data-lucide="users" class="btn-icon-svg"></i> Kullanıcı</button>
+            <button type="button" class="btn btn-ghost" id="fakeAll">Tümünü üret</button>
+          </div>
+          <div class="fakedata-output" id="fakedataOutput"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="fakeCopy">Kopyala</button>
+        </div>
+      </div>
+
+      <!-- Link Shortener -->
+      <div class="app-section hidden" id="sectionLinkshortener">
+        <div class="panel tool-panel">
+          <h2 class="section-title"><i data-lucide="link" class="panel-title-icon"></i> Link Kısaltıcı</h2>
+          <p class="tool-desc">Link gir, kısa kod üret. Tıklanınca yönlendirir; tıklanma sayısı bu cihazda tutulur.</p>
+          <div class="linkshortener-form">
+            <input type="url" id="linkLongUrl" placeholder="https://..." class="linkshortener-input">
+            <button type="button" class="btn btn-primary" id="linkShorten">Kısalt</button>
+          </div>
+          <div class="linkshortener-result hidden" id="linkResult">
+            <label>Kısa link</label>
+            <div class="linkshortener-short-wrap">
+              <code id="linkShortCode"></code>
+              <button type="button" class="btn btn-ghost btn-icon" id="linkCopyShort" title="Kopyala"><i data-lucide="copy"></i></button>
+            </div>
+            <p class="linkshortener-clicks">Tıklanma: <strong id="linkClicks">0</strong></p>
+          </div>
+          <div class="linkshortener-list" id="linkList"></div>
+        </div>
+      </div>
+
+      <!-- System Info -->
+      <div class="app-section hidden" id="sectionSysteminfo">
+        <div class="panel tool-panel">
+          <h2 class="section-title"><i data-lucide="monitor" class="panel-title-icon"></i> System Info Tool</h2>
+          <p class="tool-desc">Tarayıcı, ekran, cihaz ve genel IP bilgisi.</p>
+          <button type="button" class="btn btn-primary" id="systemInfoRefresh"><i data-lucide="refresh-cw" class="btn-icon-svg"></i> Yenile</button>
+          <div class="systeminfo-grid" id="systemInfoGrid"></div>
+        </div>
+      </div>
+
+      <!-- QR Generator -->
+      <div class="app-section hidden" id="sectionQr">
+        <div class="panel tool-panel">
+          <h2 class="section-title"><i data-lucide="qr-code" class="panel-title-icon"></i> QR Kod Üretici</h2>
+          <p class="tool-desc">Metin veya URL girin, QR kod oluşturup indirin.</p>
+          <div class="qr-form">
+            <input type="text" id="qrInput" placeholder="URL veya metin" class="qr-input">
+            <input type="number" id="qrSize" value="200" min="100" max="500" step="50" class="qr-size">
+            <span class="qr-size-label">px</span>
+            <button type="button" class="btn btn-primary" id="qrGenerate">QR Oluştur</button>
+          </div>
+          <div class="qr-preview hidden" id="qrPreview">
+            <img id="qrImage" alt="QR Kod">
+            <button type="button" class="btn btn-primary" id="qrDownload"><i data-lucide="download" class="btn-icon-svg"></i> İndir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profil (giriş yapınca görünür) -->
+      <div class="app-section hidden" id="sectionProfile">
+        <div class="panel profile-panel">
+          <h2 class="section-title"><i data-lucide="user" class="panel-title-icon"></i> Profil</h2>
+          <div class="profile-header">
+            <div class="profile-avatar-wrap">
+              <img id="profileAvatarImg" class="profile-avatar-img" alt="Profil" src="">
+              <label class="profile-avatar-upload" for="profileAvatarInput">
+                <i data-lucide="camera" class="btn-icon-svg"></i>
+                <span>Değiştir</span>
+              </label>
+              <input type="file" id="profileAvatarInput" accept="image/jpeg,image/png,image/webp" class="hidden">
+            </div>
+            <div class="profile-meta">
+              <h3 id="profileUsername"></h3>
+              <p id="profileEmail" class="profile-email"></p>
+            </div>
+          </div>
+          <div class="profile-form">
+            <h3>Hesap ayarları</h3>
+            <label for="profileUsernameInput">Kullanıcı adı</label>
+            <input type="text" id="profileUsernameInput" autocomplete="username">
+            <label for="profileEmailInput">E-posta</label>
+            <input type="email" id="profileEmailInput" autocomplete="email">
+            <button type="button" class="btn btn-primary" id="profileSave">Kaydet</button>
+          </div>
+          <div class="profile-form">
+            <h3>Şifre değiştir</h3>
+            <label for="profileCurrentPassword">Mevcut şifre</label>
+            <input type="password" id="profileCurrentPassword" autocomplete="current-password">
+            <label for="profileNewPassword">Yeni şifre</label>
+            <input type="password" id="profileNewPassword" autocomplete="new-password">
+            <label for="profileNewPasswordConfirm">Yeni şifre tekrar</label>
+            <input type="password" id="profileNewPasswordConfirm" autocomplete="new-password">
+            <button type="button" class="btn btn-primary" id="profilePasswordSave">Şifreyi güncelle</button>
+          </div>
+          <div class="profile-stats">
+            <h3><i data-lucide="bar-chart-2" class="panel-title-icon"></i> Araç kullanım istatistikleri</h3>
+            <div class="profile-stats-grid" id="profileStatsGrid"></div>
+            <p class="profile-stats-total">Toplam kullanım: <strong id="profileStatsTotal">0</strong></p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span><i data-lucide="database" class="footer-icon"></i> Veriler MongoDB'de saklanır. Şifreler cihazınızda şifrelenir.</span>
+    </footer>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
